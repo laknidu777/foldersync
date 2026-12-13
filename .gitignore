@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+reports/*
+!reports/.gitkeep
+history/*
+!history/.gitkeep
+backups/*
+!backups/.gitkeep
+exports/*
+!exports/.gitkeep
