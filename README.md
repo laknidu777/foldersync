@@ -50,12 +50,12 @@ Choose Push or Pull, then enter the source and destination paths when prompted.
 You can paste paths with or without quotation marks.
 
 Example Push:
-- Source: `C:\Users\YourUser\Desktop\DMS`
-- Destination: `Z:\DMS`
+- Source: `C:\Users\YourUser\Desktop\Project`
+- Destination: `Z:\Project`
 
 Example Pull:
-- Source: `Z:\DMS`
-- Destination: `C:\Users\YourUser\Desktop\DMS`
+- Source: `Z:\Project`
+- Destination: `C:\Users\YourUser\Desktop\Project`
 
 ## Ignore rules
 
