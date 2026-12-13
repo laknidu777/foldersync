@@ -35,9 +35,23 @@ def write_report(report_dir: Path, source: Path, destination: Path,
         "NEW FILES",
         "-" * 65,
     ]
-    lines.extend(comparison.new_files or ["(none)"])
+    
+    lines.extend(["(none)"] if not comparison.new_files else [
+        f"[NEW] {relative}"
+        f"\n     SOURCE: {source / Path(relative)}"
+        f"\n     DESTINATION: {destination / Path(relative)}"
+        for relative in comparison.new_files
+    ])
+
     lines.extend(["", "MODIFIED FILES", "-" * 65])
-    lines.extend(comparison.modified_files or ["(none)"])
+
+    lines.extend(["(none)"] if not comparison.modified_files else [
+        f"[MODIFIED] {relative}"
+        f"\n     SOURCE: {source / Path(relative)}"
+        f"\n     DESTINATION: {destination / Path(relative)}"
+        for relative in comparison.modified_files
+    ])
+
     lines.extend(["", "DESTINATION-ONLY FILES (LEFT UNCHANGED)", "-" * 65])
     lines.extend(comparison.destination_only_files or ["(none)"])
 
